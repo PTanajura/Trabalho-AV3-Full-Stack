@@ -28,11 +28,16 @@ async function fetchAllFromView(): Promise<Observacao[]> {
     const { data, error } = await supabase
       .from("vw_observacoes_completas")
       .select("*")
+      .order("id", { ascending: true })
       .range(from, from + pageSize - 1);
 
     if (error) throw error;
     if (!data || data.length === 0) break;
-    all.push(...(data as Observacao[]));
+    const mapped = (data as Array<Observacao & { codigo_ibge?: string }>).map((row) => ({
+      ...row,
+      territorio_codigo: String(row.codigo_ibge ?? row.territorio_codigo ?? ""),
+    }));
+    all.push(...mapped);
     if (data.length < pageSize) break;
     from += pageSize;
   }
