@@ -22,9 +22,9 @@
 
 ## Épico 3 — Pipeline ETL e Relatório de Qualidade (`feature/etl-dados`)
 - **Responsável principal sugerido:** Eric Carneiro
-- [ ] Criar scripts reproduzíveis em `etl/` para extrair e filtrar dados de Salvador, Beiru/Tancredo Neves, Pernambués e Bahia.
-- [ ] Padronizar códigos IBGE, unidades, tipos e tratamento de valores ausentes.
-- [ ] Gerar dados processados e `docs/RELATORIO_QUALIDADE_DADOS.md`.
+- [x] Criar scripts reproduzíveis em `etl/` para extrair e filtrar dados de Salvador, Beiru/Tancredo Neves, Pernambués e Bahia.
+- [x] Padronizar códigos IBGE, unidades, tipos e tratamento de valores ausentes.
+- [x] Gerar dados processados e `docs/RELATORIO_QUALIDADE_DADOS.md`.
 
 ## Épico 4 — Modelagem e Carga no Supabase (`feature/supabase-schema`)
 - **Responsável principal sugerido:** Pedro Tanajura

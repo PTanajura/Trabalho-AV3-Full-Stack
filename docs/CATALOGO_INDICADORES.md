@@ -72,7 +72,7 @@ Na base oficial do **IBGE — Censo Demográfico 2022** (tanto nos arquivos CSV 
 - `epe_pct_faixa_ate_100kwh`: percentual de consumidores residenciais na faixa de até 100 kWh/mês (`0-30 kWh` + `31-100 kWh`), útil como contexto estadual de restrição de consumo/baixo porte (proxy estadual).
 
 ### Desafio Adicional — IEVS Exploratório (Bairros de Salvador)
-- `ievs_exploratorio`: **Índice Exploratório de Vulnerabilidade Socioenergética**, construído por normalização Min-Max entre os 177 bairros de Salvador nas dimensões:
+- `ievs_exploratorio`: **Índice Exploratório de Vulnerabilidade Socioenergética**, construído por normalização Min-Max entre os bairros oficiais de Salvador (169 bairros com cobertura completa; 1 bairro suprimido por sigilo estatístico) nas dimensões:
   1. **Econômica (peso 40%):** inverso do rendimento mediano do responsável (`V06006`);
   2. **Habitacional (peso 30%):** déficit composto de água, esgoto e lixo (`100 - média(água, esgoto, lixo)`);
   3. **Condições Urbanas / Térmicas (peso 30%):** déficit de pavimentação, iluminação pública e arborização no entorno.
