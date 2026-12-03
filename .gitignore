@@ -1,0 +1,29 @@
+# Node / Frontend
+node_modules/
+web/node_modules/
+web/dist/
+.vite/
+
+# Python / ETL
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+etl/.venv/
+
+# Dados brutos pesados (baixados no ETL; manter apenas scripts e amostras/processados leves versionados quando aplicável)
+etl/data/raw/
+
+# Variáveis de ambiente e segredos (NUNCA commitar chaves privilegiadas)
+.env
+.env.*
+!.env.example
+web/.env
+web/.env.*
+!web/.env.example
+
+# Sistema operacional / IDEs
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
