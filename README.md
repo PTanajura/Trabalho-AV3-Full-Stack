@@ -8,55 +8,63 @@ O observatório coleta, integra, armazena, analisa e visualiza dados públicos o
 
 ## Equipe e Divisão de Trabalho
 
-| Integrante | Foco principal / Branch sugerida |
+| Integrante | Foco principal / Branches |
 | :--- | :--- |
-| **Pedro Tanajura** | Planejamento, repositório, modelagem Supabase/SQL (`feature/setup-supabase`) |
-| **Eric Carneiro** | Investigação de bases e pipeline ETL IBGE/IPEA/EPE (`feature/etl-dados`) |
-| **Henrique Vieira** | Frontend React + Vite, filtros e telas analíticas (`feature/frontend-dashboard`) |
-| **João Pedro Simas** | Visualizações Recharts, mapa Leaflet, deploy Vercel e revisão analítica (`feature/mapas-e-deploy`) |
-
-> Todos os integrantes participam da revisão via Pull Requests e da consolidação do relatório comparativo final.
+| **Pedro Tanajura** | Planejamento, repositório, modelagem PostgreSQL/Supabase e relatório (`main`, `feature/supabase-schema`, `feature/relatorio-analitico`) |
+| **Eric Carneiro** | Investigação das bases oficiais e pipeline ETL IBGE/IPEA/EPE (`feature/catalogo-indicadores`, `feature/etl-dados`) |
+| **Henrique Vieira** | Frontend React + Vite, cliente Supabase, filtros e telas Visão Geral e Metodologia (`feature/frontend-base`) |
+| **João Pedro Simas** | Gráficos Recharts, mapa Leaflet com setores censitários, análise energética e deploy Vercel (`feature/graficos-e-mapa`) |
 
 ---
 
-## Fontes Oficiais e Cuidados Metodológicos
+## Documentação e Artefatos do Projeto
 
-1. **IBGE — Censo Demográfico 2022:** eixo principal de comparação intraurbana entre os bairros (população, domicílios, rendimento, saneamento e entorno).
-2. **IPEA — Atlas da Vulnerabilidade Social (IVS):** contextualização social na escala efetivamente publicada (município / UDHs quando disponíveis).
-3. **EPE — Anuário Estatístico de Energia Elétrica:** contextualização do consumo residencial e mercado de energia elétrica na **Bahia** (sem atribuir valores estaduais diretamente aos bairros).
-
-Cada indicador armazenado e exibido no sistema explicita: **origem, escala geográfica, ano de referência, classificação (`observado`, `derivado` ou `proxy/estimativa`), metodologia/fórmula e limitações**.
+- [Backlog do Projeto](docs/BACKLOG.md)
+- [Catálogo de Indicadores (22+ verificados)](docs/CATALOGO_INDICADORES.md)
+- [Relatório de Qualidade dos Dados (ETL)](docs/RELATORIO_QUALIDADE_DADOS.md)
+- [Relatório Comparativo Final (8 Questões + IEVS)](docs/RELATORIO_FINAL.md)
+- [Esquema SQL + RLS](supabase/schema.sql) | [Seed SQL](supabase/seed.sql) | [Consultas SQL](supabase/queries.sql)
 
 ---
 
-## Arquitetura Tecnológica
+## Como Executar o Projeto Completo
 
-```text
-IBGE / IPEA / EPE  ──▶  ETL (Python)  ──▶  Supabase (PostgreSQL + API)  ──▶  React + Vite (Recharts & Leaflet)  ──▶  Vercel
+### 1. Reproduzir o Pipeline ETL (Python)
+
+```bash
+python -m venv etl/.venv
+# Windows PowerShell:
+etl/.venv/Scripts/pip install -r etl/requirements.txt
+etl/.venv/Scripts/python etl/fetch_data.py
+etl/.venv/Scripts/python etl/transform_data.py
+etl/.venv/Scripts/python etl/generate_seed_sql.py
 ```
 
-- **Versionamento:** Git + GitHub (`main`, `develop`, `feature/*`, Pull Requests).
-- **ETL:** Scripts reproduzíveis em `etl/` com validação e relatório de qualidade.
-- **Banco de dados:** PostgreSQL no Supabase (`supabase/schema.sql`), com políticas RLS e sem exposição de chaves privilegiadas no frontend.
-- **Frontend:** Aplicação React + Vite em `web/` com as 5 telas obrigatórias e mínimo de 6 visualizações funcionais.
-- **Hospedagem:** Deploy contínuo na Vercel integrado ao GitHub.
+Os dados processados ficam em `etl/data/processed/` (`dataset_consolidado.json`, `salvador_bairros.geojson`, `target_setores.geojson`).
 
----
+### 2. Configurar o Banco PostgreSQL no Supabase
 
-## Estrutura do Repositório
+1. Crie um projeto no [Supabase](https://supabase.com/).
+2. No **SQL Editor**, execute primeiro [`supabase/schema.sql`](supabase/schema.sql) para criar as 7 tabelas, a view `vw_observacoes_completas` e as políticas RLS (leitura pública segura apenas para `SELECT`).
+3. Em seguida, popule os dados de duas formas possíveis:
+   - **Opção A (SQL Editor):** execute [`supabase/seed.sql`](supabase/seed.sql); ou
+   - **Opção B (Python via API REST):** configure `etl/.env` a partir de `etl/.env.example` (com `SUPABASE_URL` e `SUPABASE_SERVICE_ROLE_KEY`) e execute `etl/.venv/Scripts/python etl/load_supabase.py`.
+4. Opcionalmente, teste as consultas analíticas de [`supabase/queries.sql`](supabase/queries.sql) no SQL Editor.
 
-```text
-├── docs/          # Backlog, catálogo de indicadores, qualidade de dados e relatório analítico
-├── etl/           # Scripts de coleta, padronização, validação e carga
-├── supabase/      # Esquema SQL, políticas RLS e consultas de apoio
-├── web/           # Aplicação React + Vite (dashboard, gráficos e mapa)
-└── README.md
+### 3. Executar o Dashboard Localmente (React + Vite)
+
+```bash
+cd web
+cp .env.example .env
+# Preencha VITE_SUPABASE_URL e VITE_SUPABASE_ANON_KEY no arquivo web/.env
+npm install
+npm run dev
 ```
 
----
+> **Segurança:** nunca utilize `SUPABASE_SERVICE_ROLE_KEY` no frontend (`web/`). Apenas `VITE_SUPABASE_URL` e `VITE_SUPABASE_ANON_KEY` devem ser configuradas no cliente.
 
-## Fluxo de Branches (Gitflow simplificado)
+### 4. Deploy na Vercel
 
-- `main`: versão estável de produção (conectada à Vercel).
-- `develop`: integração contínua das entregas da equipe via Pull Requests.
-- `feature/<nome-da-tarefa>`: desenvolvimento isolado de cada tarefa/integrante.
+1. Conecte o repositório GitHub na **Vercel**.
+2. Defina **Root Directory** como `web` (Framework Preset: `Vite`, Build Command: `npm run build`, Output Directory: `dist`).
+3. Adicione as variáveis de ambiente `VITE_SUPABASE_URL` e `VITE_SUPABASE_ANON_KEY` na Vercel e faça o deploy.
