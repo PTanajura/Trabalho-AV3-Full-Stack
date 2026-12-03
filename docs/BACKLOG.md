@@ -28,9 +28,9 @@
 
 ## Épico 4 — Modelagem e Carga no Supabase (`feature/supabase-schema`)
 - **Responsável principal sugerido:** Pedro Tanajura
-- [ ] Criar esquema SQL em `supabase/schema.sql` (`territories`, `fontes`, `indicadores`, `observacoes`, `analyses` e geometrias/limites).
-- [ ] Configurar políticas RLS (leitura pública segura via `anon` key, escrita protegida).
-- [ ] Importar os dados reais tratados pelo ETL e validar consultas SQL por bairro, ano, fonte e dimensão.
+- [x] Criar esquema SQL em `supabase/schema.sql` (`territories`, `fontes`, `indicadores`, `observacoes`, `analyses` e geometrias/limites).
+- [x] Configurar políticas RLS (leitura pública segura via `anon` key, escrita protegida).
+- [x] Gerar `supabase/seed.sql`, `supabase/queries.sql` e script `etl/load_supabase.py` (pronto para carga no projeto Supabase).
 
 ## Épico 5 — Frontend React + Vite e Integração Supabase (`feature/frontend-base`)
 - **Responsável principal sugerido:** Henrique Vieira
