@@ -65,6 +65,8 @@ npm run dev
 
 ### 4. Deploy na Vercel
 
+**Aplicação publicada em produção:** https://trabalho-av-3-full-stack.vercel.app/
+
 1. Conecte o repositório GitHub na **Vercel**.
 2. Defina **Root Directory** como `web` (Framework Preset: `Vite`, Build Command: `npm run build`, Output Directory: `dist`).
 3. Adicione as variáveis de ambiente `VITE_SUPABASE_URL` e `VITE_SUPABASE_ANON_KEY` na Vercel e faça o deploy.
