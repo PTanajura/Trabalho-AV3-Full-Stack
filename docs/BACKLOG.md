@@ -16,9 +16,9 @@
 
 ## Épico 2 — Investigação das Bases e Catálogo de Indicadores (`feature/catalogo-indicadores`)
 - **Responsável principal sugerido:** Eric Carneiro (apoio: Pedro Tanajura)
-- [ ] Verificar equivalência geográfica entre **Beiru** e **Tancredo Neves** nas bases e malhas oficiais do IBGE/Salvador.
-- [ ] Mapear arquivos do Censo 2022 (agregados por bairro e setores censitários/malhas), IPEA (IVS/UDH) e EPE (Anuário Bahia).
-- [ ] Documentar catálogo com **ao menos 12 indicadores candidatos** em `docs/CATALOGO_INDICADORES.md` (classificando cada um em *observado*, *derivado* ou *proxy*, com escala, unidade, período, fórmula e limitações).
+- [x] Verificar equivalência geográfica entre **Beiru** e **Tancredo Neves** nas bases e malhas oficiais do IBGE/Salvador.
+- [x] Mapear arquivos do Censo 2022 (agregados por bairro e setores censitários/malhas), IPEA (IVS/UDH) e EPE (Anuário Bahia).
+- [x] Documentar catálogo com **ao menos 12 indicadores candidatos** em `docs/CATALOGO_INDICADORES.md` (classificando cada um em *observado*, *derivado* ou *proxy*, com escala, unidade, período, fórmula e limitações).
 
 ## Épico 3 — Pipeline ETL e Relatório de Qualidade (`feature/etl-dados`)
 - **Responsável principal sugerido:** Eric Carneiro
