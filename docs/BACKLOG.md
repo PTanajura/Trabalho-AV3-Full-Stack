@@ -48,7 +48,7 @@
 ## Épico 7 — Deploy na Vercel e Testes (`feature/deploy-vercel`)
 - **Responsável principal sugerido:** João Pedro Simas
 - [x] Configurar `web/vercel.json`, `web/.env.example`, build de produção (`tsc -b && vite build`) e teste local do servidor de preview.
-- [ ] Conectar repositório remoto GitHub à Vercel com variáveis `VITE_SUPABASE_URL` e `VITE_SUPABASE_ANON_KEY` e validar URL pública.
+- [x] Conectar repositório remoto GitHub à Vercel com variáveis `VITE_SUPABASE_URL` e `VITE_SUPABASE_ANON_KEY` e validar URL pública (`https://trabalho-av-3-full-stack.vercel.app/`).
 
 ## Épico 8 — Análise Territorial, IEVS e Relatório Final (`feature/relatorio-analitico`)
 - **Responsável principal sugerido:** Toda a equipe
