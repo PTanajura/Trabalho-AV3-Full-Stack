@@ -34,16 +34,16 @@
 
 ## Épico 5 — Frontend React + Vite e Integração Supabase (`feature/frontend-base`)
 - **Responsável principal sugerido:** Henrique Vieira
-- [ ] Inicializar projeto React + Vite em `web/` com cliente Supabase (sem expor chaves privilegiadas).
-- [ ] Construir layout responsivo, navegação entre as **5 telas obrigatórias** e filtros (bairro, ano, fonte, dimensão).
-- [ ] Implementar **Tela 1 (Visão geral)** e **Tela 5 (Metodologia e fontes)**.
+- [x] Inicializar projeto React + Vite em `web/` com cliente Supabase (sem expor chaves privilegiadas).
+- [x] Construir layout responsivo, navegação entre as **5 telas obrigatórias** e filtros (bairro, ano, fonte, dimensão).
+- [x] Implementar **Tela 1 (Visão geral)** e **Tela 5 (Metodologia e fontes)**.
 
 ## Épico 6 — Visualizações Recharts e Mapa Leaflet (`feature/graficos-e-mapa`)
 - **Responsável principal sugerido:** João Pedro Simas (apoio: Henrique Vieira)
-- [ ] Implementar **Tela 2 (Comparativo territorial)** com gráficos de barras, tabelas e diferenças absolutas/percentuais.
-- [ ] Implementar **Tela 3 (Mapa de vulnerabilidade)** com Leaflet, limites oficiais, camadas temáticas e legendas.
-- [ ] Implementar **Tela 4 (Análise energética)** destacando a distinção de escala Bahia vs. bairros.
-- [ ] Garantir **pelo menos 6 visualizações funcionais**.
+- [x] Implementar **Tela 2 (Comparativo territorial)** com gráficos de barras, tabelas e diferenças absolutas/percentuais.
+- [x] Implementar **Tela 3 (Mapa de vulnerabilidade)** com Leaflet, limites oficiais, camadas temáticas e legendas.
+- [x] Implementar **Tela 4 (Análise energética)** destacando a distinção de escala Bahia vs. bairros.
+- [x] Garantir **pelo menos 6 visualizações funcionais** (8 visualizações implementadas).
 
 ## Épico 7 — Deploy na Vercel e Testes (`feature/deploy-vercel`)
 - **Responsável principal sugerido:** João Pedro Simas
