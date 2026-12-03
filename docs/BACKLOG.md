@@ -47,11 +47,11 @@
 
 ## Épico 7 — Deploy na Vercel e Testes (`feature/deploy-vercel`)
 - **Responsável principal sugerido:** João Pedro Simas
-- [ ] Conectar repositório GitHub à Vercel e configurar variáveis de ambiente (`VITE_SUPABASE_URL`, `VITE_SUPABASE_ANON_KEY`).
-- [ ] Testar build de produção, responsividade, filtros e consultas reais ao Supabase.
+- [x] Configurar `web/vercel.json`, `web/.env.example`, build de produção (`tsc -b && vite build`) e teste local do servidor de preview.
+- [ ] Conectar repositório remoto GitHub à Vercel com variáveis `VITE_SUPABASE_URL` e `VITE_SUPABASE_ANON_KEY` e validar URL pública.
 
 ## Épico 8 — Análise Territorial, IEVS e Relatório Final (`feature/relatorio-analitico`)
 - **Responsável principal sugerido:** Toda a equipe
-- [ ] Responder às **8 questões do desafio analítico obrigatório** com base nos dados reais.
-- [ ] Avaliar e documentar o **IEVS exploratório** (variáveis, normalização, pesos, sensibilidade e aviso de não ser índice oficial).
-- [ ] Publicar análises na tabela `analyses` e finalizar relatório comparativo + roteiro de apresentação.
+- [x] Responder às **8 questões do desafio analítico obrigatório** com base nos dados reais.
+- [x] Avaliar e documentar o **IEVS exploratório** (variáveis, normalização, pesos, sensibilidade e aviso de não ser índice oficial).
+- [x] Publicar análises na tabela `analyses` (`supabase/seed.sql`) e finalizar [`docs/RELATORIO_FINAL.md`](docs/RELATORIO_FINAL.md).
