@@ -12,7 +12,7 @@
 - [x] Definir escopo, etapas e divisão de responsabilidades da equipe.
 - [x] Inicializar repositório Git com `.gitignore`, `README.md` e `docs/BACKLOG.md`.
 - [x] Configurar branches `main` e `develop`.
-- [ ] Conectar repositório remoto no GitHub e configurar proteção/fluxo de Pull Requests.
+- [x] Conectar repositório remoto no GitHub e configurar proteção/fluxo de Pull Requests.
 
 ## Épico 2 — Investigação das Bases e Catálogo de Indicadores (`feature/catalogo-indicadores`)
 - **Responsável principal sugerido:** Eric Carneiro (apoio: Pedro Tanajura)
@@ -30,7 +30,7 @@
 - **Responsável principal sugerido:** Pedro Tanajura
 - [x] Criar esquema SQL em `supabase/schema.sql` (`territories`, `fontes`, `indicadores`, `observacoes`, `analyses` e geometrias/limites).
 - [x] Configurar políticas RLS (leitura pública segura via `anon` key, escrita protegida).
-- [x] Gerar `supabase/seed.sql`, `supabase/queries.sql` e script `etl/load_supabase.py` (pronto para carga no projeto Supabase).
+- [x] Gerar `supabase/seed.sql`, `supabase/queries.sql` e script `etl/load_supabase.py` — carga executada e validada no projeto Supabase (`174` territórios, `38` indicadores, `4.415` observações).
 
 ## Épico 5 — Frontend React + Vite e Integração Supabase (`feature/frontend-base`)
 - **Responsável principal sugerido:** Henrique Vieira
